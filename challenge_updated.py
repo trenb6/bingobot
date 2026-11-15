@@ -107,6 +107,12 @@ def apply_player_availability_filters(
     df_ind = df_ind[df_ind[person_column].apply(row_has_any_person)]
     df_ind_hard = df_ind_hard[df_ind_hard[person_column].apply(row_has_any_person)]
 
+    # for all df, if game = overwatch remove row
+    df_team = df_team[df_team['Game'] != 'Overwatch']
+    df_team_hard = df_team_hard[df_team_hard['Game'] != 'Overwatch']
+    df_ind = df_ind[df_ind['Game'] != 'Overwatch']
+    df_ind_hard = df_ind_hard[df_ind_hard['Game'] != 'Overwatch']
+
     return df_team, df_team_hard, df_ind, df_ind_hard
 
 
