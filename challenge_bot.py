@@ -186,5 +186,39 @@ async def reroll_challenge(ctx, challenge_number: int, *, players_string: str = 
 
     await ctx.send(f"Challenge number {challenge_number} not found in the last 50 messages.")
 
+@client.command(name='commands')
+async def commands(ctx):
+    embed = discord.Embed(
+        title="Available commands",
+        description="Here are the available bot commands:",
+        color=discord.Color.blue()
+    )
+
+    embed.add_field(
+        name="!small_bingo_draw",
+        value="Creates a 9-challenge bingo draw.",
+        inline=False
+    )
+
+    embed.add_field(
+        name="!large_bingo_draw",
+        value="Creates a 25-challenge bingo draw.",
+        inline=False
+    )
+
+    embed.add_field(
+        name="!custom_bingo_draw",
+        value="Creates a custom bingo draw.",
+        inline=False
+    )
+
+    embed.add_field(
+        name="!reroll_challenge",
+        value="Rerolls a specific challenge.",
+        inline=False
+    )
+
+    await ctx.send(embed=embed)
+
 
 client.run(TOKEN)
