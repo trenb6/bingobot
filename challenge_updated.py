@@ -59,7 +59,7 @@ df_wessel["Game"] = df_wessel["Game"].astype(str)
 
 df_irl = pd.read_excel(io=file_url, sheet_name="IRL", engine="openpyxl")
 df_irl["Challenge"] = df_irl["Challenge"].astype(str)
-df_irl["Type"] = df_irl["Type"].astype(str)
+df_irl["Game"] = df_irl["Game"].astype(str)
 
 df_team["For who?"] = df_team["For who?"].str.split(", ")
 df_team_hard["For who?"] = df_team_hard["For who?"].str.split(", ")
