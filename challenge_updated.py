@@ -495,8 +495,7 @@ def custom_bingo_draw(
 
 def irl_draw(n_draw):
     if n_draw > len(df_irl):
-        raise ValueError(f"Requested {n_draw} IRL challenges, "
-        f"but only {len(df_irl)} are available.")
+        raise ValueError("Not enough IRL challenges available.")
 
     selected = df_irl.sample(n=n_draw)
 

@@ -171,8 +171,9 @@ async def irl_bingo_draw(ctx, amount: int):
 
         await ctx.send('GOOD LUCK HAVE FUN! :D')
 
-    except:
-        await ctx.send("Please enter a valid number of challenges.")
+    except Exception as e:
+        await ctx.send(f"Something went wrong: {e}")
+        print(f"IRL draw error: {e}")
 
 @client.command(name='reroll_challenge', help='Rerolls a challenge: !reroll_challenge 5 emma,tim,wessel')
 async def reroll_challenge(ctx, challenge_number: int, *, players_string: str = None):
