@@ -160,6 +160,19 @@ async def custom_bingo_draw(ctx, *, players_string):
         await ctx.send(f"Something went wrong: {e}")
         print(f"Custom bingo error: {e}")
 
+@client.command(name='irl_bingo_draw', help='Returns X random IRL challenges')
+async def irl_bingo_draw(ctx, amount: int):
+    try:
+        challenge_list = challenge_updated.irl_draw(amount)
+
+        for i in range(0, len(challenge_list)):
+            await ctx.send(str(i+1) + '. ' + challenge_list[i])
+            await asyncio.sleep(0.1)
+
+        await ctx.send('GOOD LUCK HAVE FUN! :D')
+
+    except:
+        await ctx.send("Please enter a valid number of challenges.")
 
 @client.command(name='reroll_challenge', help='Rerolls a challenge: !reroll_challenge 5 emma,tim,wessel')
 async def reroll_challenge(ctx, challenge_number: int, *, players_string: str = None):

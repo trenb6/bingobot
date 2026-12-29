@@ -57,6 +57,10 @@ df_wessel = pd.read_excel(io=file_url, sheet_name=wessel, engine="openpyxl")
 df_wessel["Challenge"] = df_wessel["Challenge"].astype(str)
 df_wessel["Game"] = df_wessel["Game"].astype(str)
 
+df_irl = pd.read_excel(io=file_url, sheet_name="IRL", engine="openpyxl")
+df_irl["Challenge"] = df_irl["Challenge"].astype(str)
+df_irl["Game"] = df_irl["Game"].astype(str)
+
 df_team["For who?"] = df_team["For who?"].str.split(", ")
 df_team_hard["For who?"] = df_team_hard["For who?"].str.split(", ")
 df_ind["For who?"] = df_ind["For who?"].str.split(", ")
@@ -486,6 +490,20 @@ def custom_bingo_draw(
     challenges.extend(individual_draw(df_ind_filtered, n_individual))
     challenges.extend(team_hard_draw(df_team_hard_filtered, n_team_hard))
     challenges.extend(team_draw(df_team_filtered, n_team))
+
+    return challenges
+
+def irl_draw(n_draw):
+    if n_draw > len(df_irl):
+        raise ValueError(f"Requested {n_draw} IRL challenges, "
+        f"but only {len(df_irl)} are available.")
+
+    selected = df_irl.sample(n=n_draw)
+
+    challenges = []
+
+    for _, row in selected.iterrows():
+        challenges.append(f"IRL: {row['Game']} - {row['Challenge']}")
 
     return challenges
 
